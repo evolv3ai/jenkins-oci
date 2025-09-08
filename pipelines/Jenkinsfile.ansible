@@ -1,0 +1,10 @@
+pipeline {
+  agent { label 'oci-ephemeral-agent' }
+  stages {
+    stage('Checkout'){ steps { checkout scm } }
+    stage('Install collection'){ steps { sh 'ansible-galaxy collection install -r ansible/requirements.yml' } }
+    stage('Run playbook'){
+      steps { sh 'ansible-playbook -i ansible/inventory ansible/playbook.yml' }
+    }
+  }
+}

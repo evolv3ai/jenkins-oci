@@ -1,0 +1,21 @@
+# --- OCI auth ---
+OCI_TENANCY_OCID=ocid1.tenancy.oc1..example
+OCI_USER_OCID=ocid1.user.oc1..example
+OCI_FINGERPRINT=aa:bb:cc:dd:ee:ff:11:22:33:44:55:66:77:88:99:00
+OCI_REGION=us-ashburn-1
+# Paste private key PEM content (single line with 
+ escapes OR use docker secrets)
+OCI_API_PRIVATE_KEY=-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----
+
+# --- Compute agent template ---
+OCI_SUBNET_OCID=ocid1.subnet.oc1..example
+OCI_IMAGE_OCID=ocid1.image.oc1..example
+OCI_SHAPE=VM.Standard.E4.Flex
+OCI_SHAPE_OCPUS=2
+OCI_SHAPE_MEMORY_GB=8
+OCI_SSH_PUBLIC_KEY=ssh-rsa AAAA... you@host
+
+# --- DevOps plugin demo ---
+OCI_DEVOPS_PROJECT_OCID=ocid1.devopsproject.oc1..example
+OCI_ARTIFACT_REPO_OCID=ocid1.artifactrepository.oc1..example
+OCI_DEPLOYMENT_OCID=ocid1.devopsdeployment.oc1..example

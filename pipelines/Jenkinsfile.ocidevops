@@ -1,0 +1,18 @@
+pipeline {
+  agent any
+  environment {
+    OCI_DEVOPS_PROJECT_OCID = credentials('oci-devops-project-ocid')
+    OCI_ARTIFACT_REPO_OCID  = credentials('oci-artifact-repo-ocid')
+    OCI_DEPLOYMENT_OCID     = credentials('oci-deployment-ocid')
+  }
+  stages {
+    stage('Build'){ steps { sh 'echo hello > app.txt' } }
+    stage('Upload & Trigger'){
+      steps {
+        // Placeholder: replace with actual steps from OCI DevOps plugin once configured
+        echo "Upload app.txt to OCI Artifact Repo: ${OCI_ARTIFACT_REPO_OCID}"
+        echo "Trigger deployment: ${OCI_DEPLOYMENT_OCID}"
+      }
+    }
+  }
+}

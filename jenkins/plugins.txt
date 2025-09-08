@@ -1,0 +1,7 @@
+workflow-aggregator
+configuration-as-code
+credentials
+git
+github
+oracle-cloud-infrastructure-compute
+oracle-cloud-infrastructure-devops

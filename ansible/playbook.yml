@@ -1,0 +1,8 @@
+- name: Harden OCI instance
+  hosts: oci_instances
+  become: true
+  tasks:
+    - name: Ensure fail2ban installed
+      ansible.builtin.package:
+        name: fail2ban
+        state: present

@@ -1,0 +1,39 @@
+pipeline {
+  agent { label 'oci-ephemeral-agent' }
+  environment {
+    OCI_TENANCY_OCID = credentials('oci-tenancy-ocid')
+    OCI_USER_OCID    = credentials('oci-user-ocid')
+    OCI_FINGERPRINT  = credentials('oci-fingerprint')
+    OCI_REGION       = credentials('oci-region')
+    OCI_API_PRIVATE_KEY = credentials('oci-api-private-key')
+  }
+  stages {
+    stage('Checkout'){ steps { checkout scm } }
+    stage('Configure OCI CLI'){
+      steps {
+        sh '''
+          mkdir -p ~/.oci
+          cat > ~/.oci/config <<EOF
+[DEFAULT]
+user=${OCI_USER_OCID}
+fingerprint=${OCI_FINGERPRINT}
+tenancy=${OCI_TENANCY_OCID}
+region=${OCI_REGION}
+key_file=~/.oci/oci_api_key.pem
+EOF
+          umask 077; printf "%s" "${OCI_API_PRIVATE_KEY}" | sed 's/\\n/\n/g' > ~/.oci/oci_api_key.pem
+        '''
+      }
+    }
+    stage('Terraform Init/Plan/Apply'){
+      steps {
+        dir('terraform/envs/dev'){
+          sh 'terraform init'
+          sh 'terraform plan -out tfplan'
+          input message: 'Apply?', ok: 'Yes'
+          sh 'terraform apply -auto-approve tfplan'
+        }
+      }
+    }
+  }
+}

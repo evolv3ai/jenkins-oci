@@ -1,0 +1,70 @@
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+        - string:
+            id: "oci-tenancy-ocid"
+            secret: "${OCI_TENANCY_OCID}"
+        - string:
+            id: "oci-user-ocid"
+            secret: "${OCI_USER_OCID}"
+        - string:
+            id: "oci-fingerprint"
+            secret: "${OCI_FINGERPRINT}"
+        - string:
+            id: "oci-region"
+            secret: "${OCI_REGION}"
+        - string:
+            id: "oci-devops-project-ocid"
+            secret: "${OCI_DEVOPS_PROJECT_OCID}"
+        - string:
+            id: "oci-artifact-repo-ocid"
+            secret: "${OCI_ARTIFACT_REPO_OCID}"
+        - string:
+            id: "oci-deployment-ocid"
+            secret: "${OCI_DEPLOYMENT_OCID}"
+        - string:
+            id: "oci-ssh-public-key"
+            secret: "${OCI_SSH_PUBLIC_KEY}"
+        - string:
+            id: "oci-subnet-ocid"
+            secret: "${OCI_SUBNET_OCID}"
+        - string:
+            id: "oci-image-ocid"
+            secret: "${OCI_IMAGE_OCID}"
+        - string:
+            id: "oci-shape"
+            secret: "${OCI_SHAPE}"
+        - string:
+            id: "oci-shape-ocpus"
+            secret: "${OCI_SHAPE_OCPUS}"
+        - string:
+            id: "oci-shape-memory-gb"
+            secret: "${OCI_SHAPE_MEMORY_GB}"
+        - string:
+            id: "oci-api-private-key"
+            secret: "${OCI_API_PRIVATE_KEY}"
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+
+clouds:
+  - oracleCloudInfrastructure:
+      credentialsId: "oci-api-private-key"
+      tenancyOcid: "${OCI_TENANCY_OCID}"
+      userOcid:    "${OCI_USER_OCID}"
+      fingerprint: "${OCI_FINGERPRINT}"
+      region:      "${OCI_REGION}"
+      computeTemplates:
+        - displayName: "oci-ephemeral-agent"
+          labelString: "oci-ephemeral-agent"
+          compartmentOcid: "${OCI_TENANCY_OCID}"
+          subnetOcid: "${OCI_SUBNET_OCID}"
+          imageOcid: "${OCI_IMAGE_OCID}"
+          shape: "${OCI_SHAPE}"
+          ocpus: "${OCI_SHAPE_OCPUS}"
+          memoryInGBs: "${OCI_SHAPE_MEMORY_GB}"
+          sshAuthorizedKeys: "${OCI_SSH_PUBLIC_KEY}"
+          assignPublicIp: true
+          idleTerminationMinutes: 5

@@ -1,0 +1,8 @@
+tenancy_ocid      = "ocid1.tenancy.oc1..example"
+user_ocid         = "ocid1.user.oc1..example"
+fingerprint       = "aa:bb:..."
+region            = "us-ashburn-1"
+private_key_pem   = "-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
+compartment_ocid  = "ocid1.compartment.oc1..example"
+image_ocid        = "ocid1.image.oc1..example"
+ssh_public_key    = "ssh-rsa AAAA... you@host"
